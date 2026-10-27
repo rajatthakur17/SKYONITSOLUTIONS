@@ -74,15 +74,13 @@ const relatedPosts = getRelatedBlogPosts(post.slug, 2);
               {section.heading}
             </h2>
             {section.paragraphs.map((paragraph) => (
-              <p class="leading-relaxed text-text-body text-sm md:text-base">
-                {paragraph}
-              </p>
+              <p class="leading-relaxed text-text-body text-sm md:text-base" set:html={paragraph} />
             ))}
             {section.points && (
               <ul class="mt-4 space-y-2 border-l-2 border-brand-primary pl-5 text-text-body text-sm md:text-base">
                 {section.points.map((point) => (
                   <li class="relative">
-                    <span class="font-medium text-text-primary">•</span> {point}
+                    <span class="font-medium text-text-primary">•</span> <span set:html={point} />
                   </li>
                 ))}
               </ul>

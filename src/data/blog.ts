@@ -1,19 +1,39 @@
+export interface BlogSubsection {
+  heading: string;
+  paragraphs: string[];
+  points?: string[];
+}
+
+export interface BlogFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
   points?: string[];
+  subsections?: BlogSubsection[];
 }
 
 export interface BlogPost {
   slug: string;
   category: string;
   title: string;
+  seoTitle?: string;
+  metaDescription?: string;
   summary: string;
   date: string;
+  publishedDate?: string;
+  modifiedDate?: string;
   readTime: string;
   author: string;
   featured?: boolean;
+  image?: string;
+  imageAlt?: string;
   sections: BlogSection[];
+  faqs?: BlogFaqItem[];
+  disclaimer?: string;
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -429,6 +449,164 @@ export const BLOG_POSTS: BlogPost[] = [
           'Websites that focus on authentic expertise, lightning-fast technical performance, transparent business operations, and genuinely helpful problem-solving do not just survive algorithm updates—they thrive because of them.',
           'By aligning your digital strategy with core user value and maintaining pristine technical foundations, you ensure that every future Google update reinforces your website\'s authority and organic reach.',
         ],
+      },
+    ],
+  },
+  {
+    slug: 'up-fsda-pharmacy-website-mandate-2026',
+    category: 'Website Planning',
+    title: 'UP FSDAs Pharmacy Website Mandate 2026: What Retailers Need to Know',
+    seoTitle: 'UP Pharmacy Website Mandate 2026: UP FSDA Rules & Challenges',
+    metaDescription: 'Understand the UP pharmacy website mandate 2026 under UP FSDA circular FSDA/OC/2026-27/3208, reported website requirements, UPCDA concerns, and how medical stores in Uttar Pradesh can prepare.',
+    summary: 'An October 13, 2026 Pharmabiz report states that UP FSDA circular FSDA/OC/2026-27/3208 requires retail and hospital-attached pharmacies in Uttar Pradesh to maintain dedicated public websites. Here is what the report covers, why UPCDA is seeking relief, and practical steps pharmacy owners can take to prepare.',
+    date: 'Oct 2026',
+    publishedDate: '2026-10-27',
+    readTime: '4 min read',
+    author: 'SKYON Team',
+    sections: [
+      {
+        heading: 'Introduction',
+        paragraphs: [
+          'For years, independent medical stores in Uttar Pradesh have run smoothly on billing counters, local trust, and framed drug licences on the wall. That offline routine is now facing a major shift following a UP Food Safety and Drug Administration (UP FSDA) directive reported in October 2026.',
+          'According to an October 13, 2026 <em>Pharmabiz</em> report by Peethaambaran Kunnathoor, UP FSDA circular <strong>FSDA/OC/2026-27/3208</strong>—issued under Commissioner Dr. Roshan Jacob—directs retail and hospital-attached pharmacies across the state to maintain dedicated public websites, with a reported implementation date of November 1, 2026.',
+          'Here is a clear look at what the directive covers, why chemists are pushing back, and how store owners can prepare smartly without overpaying for bloated tech.',
+          '<strong>Note:</strong> All regulatory details below are drawn from the cited <em>Pharmabiz</em> report. Because administrative circulars are often clarified at the district level, always verify current expectations directly with your district Drug Inspector before making major operational changes.',
+        ],
+      },
+      {
+        heading: 'What the UP FSDA Directive Requires',
+        paragraphs: [
+          'Based on the report, retail and hospital-attached pharmacies must publish four core details online:',
+        ],
+        points: [
+          'Valid drug licence numbers tied to the pharmacy premises.',
+          'Registered pharmacist details, including name, registration number, and photograph.',
+          'Verified premises address of the store.',
+          'Weekly stock inventory updates reflecting medicine availability.',
+        ],
+        subsections: [
+          {
+            heading: 'Additional rule for hospital-attached pharmacies',
+            paragraphs: [
+              'Beyond the baseline disclosures, hospital-attached pharmacies are also required to publish both procurement prices and consumer selling prices. Because supplier rates shift across batches, manually editing static pages or PDFs quickly becomes error-prone—a structured spreadsheet import or lightweight portal is far more reliable.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'The Real Bottleneck: Weekly Stock Updates',
+        paragraphs: [
+          'Putting your licence number, address, and pharmacist profile online is a one-time setup. The real operational drag is updating medicine stock every single week.',
+          'Busy retail counters move hundreds of SKUs daily. Updating that list by hand eats up staff hours small teams do not have. To keep customers informed without creating a weekly chore, your stock page needs two things: a visible "Last Updated" timestamp and a simple, repeatable workflow—like exporting a clean file straight from your existing billing software.',
+        ],
+      },
+      {
+        heading: 'Why UPCDA Is Seeking Government Relief',
+        paragraphs: [
+          'Large pharmacy chains already have IT teams and digital platforms. Neighbourhood chemists do not.',
+          'Uday Gupta, an executive committee member of the Uttar Pradesh Chemists and Druggists Association (UPCDA), highlighted the practical hurdles small retailers face:',
+        ],
+        points: [
+          '<strong>Recurring overhead:</strong> Domains, hosting, SSL, development, and upkeep add pressure to thin retail margins.',
+          '<strong>No dedicated tech staff:</strong> Most store owners handle dispensing, billing, and supplier orders themselves.',
+          '<strong>Tight timeline:</strong> Moving an offline medical store online and training staff in a few weeks is steep.',
+          '<strong>Weekly maintenance:</strong> Translating counter-level inventory into clean public updates every week takes sustained effort.',
+        ],
+        subsections: [
+          {
+            heading: 'UPCDA Representation Status',
+            paragraphs: [
+              'Following these concerns, UPCDA began preparing a formal representation to the UP government requesting either the withdrawal of circular FSDA/OC/2026-27/3208 or practical amendments for small retailers. (Follow official UP FSDA notices for any updates on the government\'s response.)',
+            ],
+          },
+        ],
+      },
+      {
+        heading: '5 Practical Steps to Prepare Right Now',
+        paragraphs: [
+          'Even while waiting for official clarifications, getting your foundation ready avoids a last-minute rush:',
+        ],
+        subsections: [
+          {
+            heading: '1. Confirm with your Drug Inspector',
+            paragraphs: [
+              'Get a copy of circular FSDA/OC/2026-27/3208 and check for any district-level format guidelines or timeline updates.',
+            ],
+          },
+          {
+            heading: '2. Organize your store details',
+            paragraphs: [
+              'Keep digital copies of your drug licences, pharmacist credentials, photo, and store address in one folder.',
+            ],
+          },
+          {
+            heading: '3. Audit your billing software first',
+            paragraphs: [
+              'Check whether your current software already exports a clean CSV or Excel stock list. Knowing what you have prevents paying for custom features you don\'t need. If you are unsure whether to extend existing tools or build something tailored, our guide on <a href="/blog/when-custom-software-makes-sense" class="text-brand-primary underline hover:text-brand-hover">when a business should consider custom software</a> breaks down that trade-off.',
+            ],
+          },
+          {
+            heading: '4. Prioritize speed and mobile usability',
+            paragraphs: [
+              'Patients and inspectors will open your link on a phone over 4G/5G. Skip heavy animations—focus on fast, reliable loading on mobile networks, readable text, and a counter QR code. You can also see our checklist on <a href="/blog/plan-a-business-website" class="text-brand-primary underline hover:text-brand-hover">planning a business website around what visitors need to do</a>.',
+            ],
+          },
+          {
+            heading: '5. Set a fixed weekly routine',
+            paragraphs: [
+              'Assign one person and one day each week to export, verify, and upload the stock sheet.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Turn a Mandate Into a Local Growth Asset',
+        paragraphs: [
+          'A pharmacy website shouldn\'t be an expensive e-commerce platform you don\'t need—nor a slow, broken template that costs more to maintain than it\'s worth. Done right, a clean website solves your disclosure needs and helps nearby patients find your store on Google and message you directly.',
+          'At <strong>SKYON IT Solutions</strong>, we engineer fast, low-maintenance <a href="/services/website-development" class="text-brand-primary underline hover:text-brand-hover">websites</a> and <a href="/services/custom-software" class="text-brand-primary underline hover:text-brand-hover">automated workflows</a> for clinics, pharmacies, and local businesses across Noida, Ghaziabad, and Uttar Pradesh—without agency bloat. For medical stores, we build:',
+        ],
+        points: [
+          'Fast, mobile-first websites optimized for reliable loading on mobile networks.',
+          'Structured disclosure sections for drug licences, premises details, and registered pharmacist profiles.',
+          'Frictionless weekly stock updates via simple CSV/Excel uploads or lightweight portals—where supported by your existing billing software—cutting out manual data entry.',
+          'Direct-to-WhatsApp patient inquiry buttons &amp; counter QR codes so customers can check medicine availability in one tap.',
+          '<a href="/services/seo" class="text-brand-primary underline hover:text-brand-hover">Technical &amp; Local SEO foundations</a> (including schema markup) so your verified store shows up when nearby patients search on Google.',
+        ],
+        subsections: [
+          {
+            heading: 'Disclaimer',
+            paragraphs: [
+              'SKYON IT Solutions is a technology and digital growth partner, not a legal or regulatory advisor. We engineer websites and workflows based on the details and formats you approve and do not certify legal compliance.',
+              'Ready to get your pharmacy online the smart way? Visit <a href="https://skyonitsolutions.com/" class="text-brand-primary underline hover:text-brand-hover">https://skyonitsolutions.com/</a>, explore our <a href="/services" class="text-brand-primary underline hover:text-brand-hover">services</a>, use our <a href="/contact" class="text-brand-primary underline hover:text-brand-hover">contact page</a>, or <a href="https://wa.me/917014865202" target="_blank" rel="noopener noreferrer" class="text-brand-primary underline hover:text-brand-hover">message us directly on WhatsApp</a> for a free, zero-commitment consultation.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Who does UP FSDA circular FSDA/OC/2026-27/3208 apply to?',
+        answer: 'According to the October 13, 2026 Pharmabiz report, it applies to both independent retail medical stores and hospital-attached pharmacies across Uttar Pradesh.',
+      },
+      {
+        question: 'Do I need a full e-commerce store to cover these disclosures?',
+        answer: 'No. Unless you plan to process online orders and deliveries, a fast, mobile-friendly website displaying your licence, pharmacist details, address, and weekly stock list is far more practical and cost-effective.',
+      },
+      {
+        question: 'How can a small pharmacy update stock weekly without technical staff?',
+        answer: 'Where supported by your existing billing software, you can connect a simple upload workflow: export your weekly stock list as an Excel or CSV file and upload it in minutes—no coding required.',
+      },
+      {
+        question: 'What additional details must hospital-attached pharmacies display?',
+        answer: 'As reported by Pharmabiz, hospital-attached pharmacies must also publish both procurement prices and consumer selling prices, alongside the standard licence, pharmacist, address, and weekly stock information.',
+      },
+      {
+        question: 'Has the UP government withdrawn or modified the directive after UPCDA\'s appeal?',
+        answer: 'As of the cited October 13, 2026 report, UPCDA was preparing its formal representation. Always verify the latest status directly with your district Drug Inspector or official UP FSDA communications.',
+      },
+      {
+        question: 'Can a pharmacy website actually bring in new local customers?',
+        answer: 'Yes. A website combined with local SEO, an optimized Google Business Profile, and a one-tap WhatsApp button can improve local discoverability and help nearby patients confirm medicine availability before visiting.',
       },
     ],
   },

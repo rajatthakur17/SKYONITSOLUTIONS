@@ -788,14 +788,79 @@ export const BLOG_CATEGORIES = [
   'SEO & Digital Marketing',
 ];
 
+const MONTH_INDEX: Record<string, number> = {
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
+  may: 4,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
+};
+
+function parsePostTimestamp(post: BlogPost): number {
+  const candidates = [post.publishedDate, post.date];
+  for (const raw of candidates) {
+    if (!raw || typeof raw !== 'string') continue;
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+
+    // ISO date format: YYYY-MM-DD (timezone-independent UTC)
+    const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+    if (isoMatch) {
+      return Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+    }
+
+    // Display format: "Oct 2024", "October 2026", etc. (timezone-independent UTC)
+    const monthYearMatch = /^([A-Za-z]+)\s+(\d{4})$/.exec(trimmed);
+    if (monthYearMatch) {
+      const monthIdx = MONTH_INDEX[monthYearMatch[1].toLowerCase()];
+      if (monthIdx !== undefined) {
+        return Date.UTC(Number(monthYearMatch[2]), monthIdx, 1);
+      }
+    }
+
+    const fallback = Date.parse(trimmed);
+    if (!Number.isNaN(fallback)) return fallback;
+  }
+  return 0;
+}
+
+export function getSortedBlogPosts(): BlogPost[] {
+  return BLOG_POSTS.map((post, index) => ({ post, index }))
+    .sort((a, b) => {
+      const diff = parsePostTimestamp(b.post) - parsePostTimestamp(a.post);
+      return diff !== 0 ? diff : b.index - a.index;
+    })
+    .map(({ post }) => post);
+}
+
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
 
 export function getRelatedBlogPosts(currentSlug: string, limit = 2): BlogPost[] {
-  const currentPost = BLOG_POSTS.find((p) => p.slug === currentSlug);
-  if (!currentPost) return BLOG_POSTS.slice(0, limit);
-  const sameCategory = BLOG_POSTS.filter((p) => p.slug !== currentSlug && p.category === currentPost.category);
-  const otherCategory = BLOG_POSTS.filter((p) => p.slug !== currentSlug && p.category !== currentPost.category);
+  const sorted = getSortedBlogPosts();
+  const currentPost = sorted.find((p) => p.slug === currentSlug);
+  if (!currentPost) return sorted.slice(0, limit);
+  const sameCategory = sorted.filter((p) => p.slug !== currentSlug && p.category === currentPost.category);
+  const otherCategory = sorted.filter((p) => p.slug !== currentSlug && p.category !== currentPost.category);
   return [...sameCategory, ...otherCategory].slice(0, limit);
 }

@@ -1,12 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { BLOG_POSTS, BLOG_CATEGORIES } from '../../data/blog';
+import { getSortedBlogPosts, BLOG_CATEGORIES } from '../../data/blog';
 
 const title = 'Blog & Insights | SKYON IT SOLUTIONS';
 const description = 'Practical guides, technical perspectives, and business strategies for web development, custom software, AI automation, and cloud systems.';
 
-const featuredPost = BLOG_POSTS.find((p) => p.featured) || BLOG_POSTS[0];
-const otherPosts = BLOG_POSTS.filter((p) => p.slug !== featuredPost.slug);
+const sortedPosts = getSortedBlogPosts();
+const featuredPost = sortedPosts[0];
+const otherPosts = sortedPosts.filter((p) => p.slug !== featuredPost.slug);
 ---
 
 <Layout title={title} description={description}>

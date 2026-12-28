@@ -851,6 +851,12 @@ const chatConfig = {
       sendWa.className =
         'min-h-[44px] w-full bg-button-fill text-button-text font-bold text-xs rounded-lg flex items-center justify-center gap-2 hover:bg-button-hover transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary';
       sendWa.innerHTML = `<span>Send on WhatsApp</span><span aria-hidden="true">&rarr;</span>`;
+      sendWa.addEventListener('click', () => {
+        (window as any).skyonTrack?.('generate_lead', {
+          source: 'chat_assistant',
+          service,
+        });
+      });
 
       // Secondary Contact form link
       const formLink = document.createElement('a');

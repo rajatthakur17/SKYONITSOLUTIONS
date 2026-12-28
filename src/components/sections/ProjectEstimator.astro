@@ -303,6 +303,8 @@ const { phone = '917014865202' } = Astro.props;
              href={`https://wa.me/${phone}?text=Hi%20SKYON%20IT%20SOLUTIONS%2C%20I%20configured%20a%20project%20scope.`}
              target="_blank"
              rel="noopener noreferrer"
+             data-track-event="generate_lead"
+             data-track-source="project_estimator"
              class="w-full flex items-center justify-center gap-2 sm:gap-3 py-3.5 sm:py-4 px-3 sm:px-6 rounded-xl bg-whatsapp hover:bg-whatsapp/90 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-black/40 hover:-translate-y-0.5 transition-all text-center min-h-[44px]">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="flex-shrink-0">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2Z" />
@@ -628,6 +630,8 @@ const { phone = '917014865202' } = Astro.props;
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
       if (whatsappBtn) {
         whatsappBtn.setAttribute('href', url);
+        whatsappBtn.setAttribute('data-track-service', selectedService);
+        whatsappBtn.setAttribute('data-track-label', selectedScale);
       }
     }
 

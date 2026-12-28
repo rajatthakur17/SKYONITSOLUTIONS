@@ -77,14 +77,22 @@ const websiteSchema = {
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#07141F" />
     
-    <!-- Google tag (gtag.js) - deferred until idle/interaction to protect LCP & TBT -->
+    <!-- Google tag (gtag.js) - production-only & deferred until idle/interaction -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-3JXL8LEK0Q');
+      window.skyonTrack = function(eventName, params) {
+        if (window.location.hostname !== 'skyonitsolutions.com') return;
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, params || {});
+        }
+      };
 
       (function() {
+        if (window.location.hostname !== 'skyonitsolutions.com') return;
+        gtag('js', new Date());
+        gtag('config', 'G-3JXL8LEK0Q');
+
         var loaded = false;
         function loadGtag() {
           if (loaded) return;
@@ -101,6 +109,34 @@ const websiteSchema = {
           window.addEventListener(evt, loadGtag, { once: true, passive: true });
         });
       })();
+
+      if (!window.__skyonTrackDelegated) {
+        window.__skyonTrackDelegated = true;
+        document.addEventListener('click', function(e) {
+          var target = e.target && e.target.closest ? e.target.closest('a[data-track-event], a[href^="tel:"], a[href^="mailto:"]') : null;
+          if (!target) return;
+          var eventName = target.getAttribute('data-track-event');
+          if (eventName) {
+            var payload = {};
+            var src = target.getAttribute('data-track-source');
+            var lbl = target.getAttribute('data-track-label');
+            var cat = target.getAttribute('data-track-category');
+            var svc = target.getAttribute('data-track-service');
+            if (src) payload.source = src;
+            if (lbl) payload.label = lbl;
+            if (cat) payload.category = cat;
+            if (svc) payload.service = svc;
+            window.skyonTrack(eventName, payload);
+            return;
+          }
+          var href = target.getAttribute('href') || '';
+          if (href.indexOf('tel:') === 0) {
+            window.skyonTrack('contact_click', { method: 'phone' });
+          } else if (href.indexOf('mailto:') === 0) {
+            window.skyonTrack('contact_click', { method: 'email' });
+          }
+        });
+      }
     </script>
     
     <script is:inline>

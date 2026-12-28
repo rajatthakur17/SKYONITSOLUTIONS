@@ -176,6 +176,10 @@ import { SERVICES } from '../../data/services';
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const service = new FormData(form).get('service');
+      window.skyonTrack?.('generate_lead', {
+        source: 'quick_enquiry',
+        service: String(service || 'not_specified'),
+      });
       const whatsappLink = new URL(whatsappUrl);
       whatsappLink.searchParams.set(
         'text',

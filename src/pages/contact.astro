@@ -194,6 +194,11 @@ const isConnected = endpoint.trim() !== '';
           if (timeline) text += `*Timeline:* ${timeline}\n`;
           text += `\n*Details:* ${details}\n`;
 
+          window.skyonTrack?.('generate_lead', {
+            source: 'contact_whatsapp',
+            service: String(service || 'not_specified'),
+          });
+
           const whatsappLink = new URL(whatsappUrl);
           whatsappLink.searchParams.set('text', text);
           window.open(whatsappLink.toString(), '_blank', 'noopener,noreferrer');
@@ -218,6 +223,10 @@ const isConnected = endpoint.trim() !== '';
           });
 
           if (response.ok) {
+            window.skyonTrack?.('generate_lead', {
+              source: 'contact_form',
+              service: String(service || 'not_specified'),
+            });
             form.reset();
             if (successMsg) successMsg.classList.remove('hidden');
           } else {

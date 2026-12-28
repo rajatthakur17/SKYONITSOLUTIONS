@@ -1,0 +1,412 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
+import { WEB_TEMPLATES, TEMPLATE_CATEGORIES } from '../data/templates';
+
+const title = 'Website Templates & Industry Demos | SKYON IT SOLUTIONS';
+const description =
+  'Explore live industry website templates built by SKYON IT SOLUTIONS across dental clinics, UPFSDA pharmacies, fine jewellery, streetwear retail, travel holidays, and B2B logistics.';
+
+const canonicalURL = `${SITE.url}/templates/`;
+
+const templatesSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${SITE.url}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Templates',
+          item: canonicalURL,
+        },
+      ],
+    },
+    {
+      '@type': 'CollectionPage',
+      url: canonicalURL,
+      name: title,
+      description,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'SKYON IT SOLUTIONS',
+        url: `${SITE.url}/`,
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: WEB_TEMPLATES.map((tpl, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: tpl.title,
+          url: tpl.liveUrl,
+        })),
+      },
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(templatesSchema)} />
+
+  <!-- Hero & Filter Toolbar -->
+  <section class="backdrop-06-work border-b border-hairline px-4 pt-28 pb-12 md:px-8 md:pt-36 md:pb-16">
+    <div class="mx-auto max-w-[72rem]">
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs text-text-muted">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li>
+            <a
+              href="/"
+              class="hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded"
+            >
+              Home
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li class="text-text-primary font-semibold" aria-current="page">Templates</li>
+        </ol>
+      </nav>
+
+      <p class="mb-3 text-xs md:text-sm font-bold uppercase tracking-wider text-brand-primary">
+        Live Industry Demos
+      </p>
+      <h1 class="max-w-[48rem] text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight text-text-primary">
+        Production-ready website templates tailored to your industry.
+      </h1>
+      <p class="mt-4 max-w-[48rem] text-base md:text-lg leading-relaxed text-text-body">
+        Explore live interactive website demos built by SKYON IT SOLUTIONS. Every template can be customized around your brand identity, domain, local SEO structure, and direct WhatsApp or form workflows.
+      </p>
+
+      <!-- Category Filter Toolbar -->
+      <div class="mt-8 flex flex-wrap gap-2.5 pt-2" aria-label="Filter templates by industry" role="toolbar">
+        {TEMPLATE_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            data-template-category={cat}
+            class={`template-filter-btn inline-flex min-h-[44px] items-center px-4 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
+              idx === 0
+                ? 'bg-brand-primary/20 text-brand-primary border-brand-primary/60 font-bold'
+                : 'bg-surface-1 border-hairline text-text-body hover:border-brand-primary/40 hover:text-text-primary'
+            }`}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates Grid -->
+  <section class="px-4 py-12 md:px-8 md:py-16 bg-canvas border-b border-hairline">
+    <div class="mx-auto max-w-[72rem]">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <h2 class="text-xl md:text-2xl font-bold text-text-primary">
+          Explore Live Subdomain Templates ({WEB_TEMPLATES.length})
+        </h2>
+        <p id="template-filter-status" class="text-xs font-mono text-text-muted" role="status" aria-live="polite">
+          Showing all {WEB_TEMPLATES.length} live templates
+        </p>
+      </div>
+
+      <!-- Empty State -->
+      <div
+        id="templates-empty-state"
+        class="hidden rounded-lg border border-hairline bg-surface-1 p-10 text-center my-6"
+      >
+        <p class="text-text-muted text-sm">No templates match this category.</p>
+        <button
+          type="button"
+          id="templates-reset-filter"
+          class="mt-4 inline-flex min-h-[44px] items-center px-4 py-2 text-xs font-bold text-brand-primary hover:text-brand-hover border border-brand-primary/40 rounded-lg hover:border-brand-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+        >
+          View all templates &rarr;
+        </button>
+      </div>
+
+      <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {WEB_TEMPLATES.map((tpl) => (
+          <article
+            data-category={tpl.category}
+            class="template-card flex flex-col justify-between rounded-lg border border-hairline bg-surface-1 overflow-hidden transition-colors hover:border-brand-primary/60"
+          >
+            <div>
+              <!-- Browser Frame Preview -->
+              <div class="border-b border-hairline bg-surface-2/60">
+                <div class="px-3.5 py-2.5 border-b border-hairline bg-surface-2 flex items-center gap-3">
+                  <div class="flex items-center gap-1.5" aria-hidden="true">
+                    <span class="w-2 h-2 rounded-full bg-text-disabled/60 inline-block"></span>
+                    <span class="w-2 h-2 rounded-full bg-text-disabled/60 inline-block"></span>
+                    <span class="w-2 h-2 rounded-full bg-text-disabled/60 inline-block"></span>
+                  </div>
+                  <div class="flex-1 bg-canvas border border-hairline rounded px-2.5 py-1 text-[11px] font-mono text-text-muted truncate">
+                    {tpl.displayDomain}
+                  </div>
+                </div>
+
+                {tpl.image ? (
+                  <img
+                    src={tpl.image}
+                    alt={tpl.imageAlt || `${tpl.title} live website preview`}
+                    width="1200"
+                    height="675"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full aspect-video object-cover block"
+                  />
+                ) : (
+                  <div class="px-5 py-6 bg-canvas/80 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <div class="w-11 h-11 rounded-lg bg-brand-primary/10 border border-brand-primary/30 flex items-center justify-center text-brand-primary shrink-0">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          class="h-5 w-5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          aria-hidden="true"
+                        >
+                          <path stroke-linecap="round" stroke-linejoin="round" d={tpl.iconPath} />
+                        </svg>
+                      </div>
+                      <div class="min-w-0">
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-primary">
+                          {tpl.industryBadge}
+                        </span>
+                        <p class="text-xs font-mono text-text-muted truncate mt-0.5">
+                          {tpl.pageCountLabel}
+                        </p>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-1 border border-hairline text-[11px] font-mono text-text-primary shrink-0">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                      Live
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 text-xs text-text-muted mb-2">
+                  <span class="font-semibold text-brand-primary">{tpl.category}</span>
+                  {tpl.sitemapUrl && (
+                    <a
+                      href={tpl.sitemapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[11px] text-text-muted hover:text-brand-hover underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded"
+                    >
+                      sitemap.xml ↗
+                    </a>
+                  )}
+                </div>
+
+                <h3 class="text-lg font-bold text-text-primary leading-snug mb-2">
+                  <a
+                    href={tpl.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded"
+                  >
+                    {tpl.title}
+                  </a>
+                </h3>
+
+                <p class="text-sm leading-relaxed text-text-body mb-4">
+                  {tpl.summary}
+                </p>
+
+                <ul class="space-y-1.5 text-xs text-text-body mb-4">
+                  {tpl.highlights.map((item) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-brand-primary font-bold shrink-0" aria-hidden="true">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  {tpl.techStack.map((tag) => (
+                    <span class="px-2 py-0.5 rounded bg-surface-2 border border-hairline text-text-body font-mono text-[11px]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <!-- Included Pages / Routes -->
+                <details class="rounded-lg border border-hairline bg-canvas/70 [&_summary::-webkit-details-marker]:hidden">
+                  <summary class="flex items-center justify-between px-3.5 py-2.5 min-h-[44px] text-xs font-semibold text-text-primary hover:text-brand-hover cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-lg">
+                    <span>Included Routes ({tpl.sampleRoutes.length})</span>
+                    <span class="text-text-muted font-mono text-[11px]">View &darr;</span>
+                  </summary>
+                  <ul class="px-3.5 pb-3 pt-1 border-t border-hairline space-y-1.5 text-xs">
+                    {tpl.sampleRoutes.map((route) => (
+                      <li>
+                        <a
+                          href={route.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 text-brand-primary hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary rounded"
+                        >
+                          <span>{route.label}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-6 py-4 border-t border-hairline bg-surface-2/40 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={tpl.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-button-fill text-button-text px-4 py-2 text-xs font-bold hover:bg-button-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
+                <span>View Live Demo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="/contact/"
+                class="inline-flex min-h-[44px] items-center text-xs font-semibold text-brand-primary hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded px-2"
+              >
+                Customize This &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Build CTA -->
+  <section class="px-4 py-14 md:px-8 md:py-20 bg-surface-1">
+    <div class="mx-auto max-w-[72rem] rounded-lg border border-hairline bg-canvas p-6 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div class="max-w-[40rem]">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-primary mb-2">
+          Tailored Adaptation
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-text-primary tracking-tight mb-2">
+          Want one of these templates branded for your business?
+        </h2>
+        <p class="text-sm sm:text-base text-text-body leading-relaxed">
+          We adapt the layout, copy, regional SEO schema, and WhatsApp lead routing to your exact business requirements with clean source-code ownership.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href="/contact/"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-button-fill text-button-text px-6 py-3 text-sm font-bold hover:bg-button-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+        >
+          Request Custom Setup &rarr;
+        </a>
+        <a
+          href={SITE.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-whatsapp text-whatsapp-text px-5 py-3 text-sm font-semibold hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+        >
+          WhatsApp Team
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  function initTemplateFilters() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.template-filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.template-card');
+    const emptyState = document.getElementById('templates-empty-state');
+    const resetBtn = document.getElementById('templates-reset-filter');
+    const statusEl = document.getElementById('template-filter-status');
+
+    if (buttons.length === 0) return;
+
+    function applyFilter(category: string, updateUrl = true) {
+      let visibleCount = 0;
+
+      buttons.forEach((btn) => {
+        const matches = btn.dataset.templateCategory === category;
+        btn.setAttribute('aria-pressed', matches ? 'true' : 'false');
+        if (matches) {
+          btn.classList.add('bg-brand-primary/20', 'text-brand-primary', 'border-brand-primary/60', 'font-bold');
+          btn.classList.remove('bg-surface-1', 'border-hairline', 'text-text-body');
+        } else {
+          btn.classList.remove('bg-brand-primary/20', 'text-brand-primary', 'border-brand-primary/60', 'font-bold');
+          btn.classList.add('bg-surface-1', 'border-hairline', 'text-text-body');
+        }
+      });
+
+      cards.forEach((card) => {
+        const cardCat = card.dataset.category;
+        if (category === 'All' || cardCat === category) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+
+      if (statusEl) {
+        statusEl.textContent =
+          category === 'All'
+            ? `Showing all ${visibleCount} live templates`
+            : `Showing ${visibleCount} template${visibleCount === 1 ? '' : 's'} in ${category}`;
+      }
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (category === 'All') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', category);
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.templateCategory || 'All';
+        applyFilter(cat, true);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        applyFilter('All', true);
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('category');
+    if (initialCat) {
+      const matchingBtn = Array.from(buttons).find(
+        (b) => b.dataset.templateCategory?.toLowerCase() === initialCat.toLowerCase()
+      );
+      if (matchingBtn && matchingBtn.dataset.templateCategory) {
+        applyFilter(matchingBtn.dataset.templateCategory, false);
+      }
+    }
+  }
+
+  initTemplateFilters();
+  document.addEventListener('astro:page-load', initTemplateFilters);
+</script>

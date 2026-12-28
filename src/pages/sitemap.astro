@@ -9,7 +9,7 @@ const description = 'Complete visual directory and HTML sitemap of SKYON IT SOLU
 
 const canonicalURL = 'https://skyonitsolutions.com/sitemap/';
 
-const totalPages = 5 + 1 + SERVICES.length + 1 + BLOG_POSTS.length + 4; // company + services hub + services + blog hub + posts + legal/machine
+const totalPages = 6 + 1 + SERVICES.length + 1 + BLOG_POSTS.length + 4; // company + services hub + services + blog hub + posts + legal/machine
 
 // Structured Data
 const sitemapSchema = {
@@ -242,7 +242,25 @@ const sitemapSchema = {
             </a>
           </div>
 
-          <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group sm:col-span-2 lg:col-span-1">
+          <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
+            <a href="/templates/" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Demos</span>
+                <span class="text-xs text-text-muted font-mono">/templates</span>
+              </div>
+              <h3 class="text-base font-bold text-text-primary group-hover:text-brand-primary transition-colors mb-1.5 flex items-center gap-1.5">
+                Website Templates
+                <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </h3>
+              <p class="text-xs sm:text-sm text-text-body line-clamp-2">
+                Live industry website templates for dental clinics, pharmacies, jewellery, retail, travel, and logistics.
+              </p>
+            </a>
+          </div>
+
+          <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
             <a href="/contact/" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Consultation</span>

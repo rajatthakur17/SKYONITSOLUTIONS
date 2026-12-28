@@ -7,7 +7,7 @@ import { BLOG_POSTS } from '../data/blog';
 const title = 'HTML Sitemap & Navigation Directory | SKYON IT SOLUTIONS';
 const description = 'Complete visual directory and HTML sitemap of SKYON IT SOLUTIONS. Explore core company pages, 9 software and digital growth capabilities, engineering playbooks, and machine discovery files.';
 
-const canonicalURL = 'https://skyonitsolutions.com/sitemap';
+const canonicalURL = 'https://skyonitsolutions.com/sitemap/';
 
 const totalPages = 5 + 1 + SERVICES.length + 1 + BLOG_POSTS.length + 4; // company + services hub + services + blog hub + posts + legal/machine
 
@@ -17,7 +17,7 @@ const sitemapSchema = {
   "@graph": [
     {
       "@type": "BreadcrumbList",
-      "@id": "https://skyonitsolutions.com/sitemap#breadcrumb",
+      "@id": "https://skyonitsolutions.com/sitemap/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -35,7 +35,7 @@ const sitemapSchema = {
     },
     {
       "@type": "WebPage",
-      "@id": "https://skyonitsolutions.com/sitemap#webpage",
+      "@id": "https://skyonitsolutions.com/sitemap/#webpage",
       "url": canonicalURL,
       "name": title,
       "description": description,
@@ -189,7 +189,7 @@ const sitemapSchema = {
           </div>
 
           <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
-            <a href="/about" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+            <a href="/about/" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Corporate</span>
                 <span class="text-xs text-text-muted font-mono">/about</span>
@@ -207,7 +207,7 @@ const sitemapSchema = {
           </div>
 
           <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
-            <a href="/why-choose-us" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+            <a href="/why-choose-us/" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Differentiators</span>
                 <span class="text-xs text-text-muted font-mono">/why-choose-us</span>
@@ -225,7 +225,7 @@ const sitemapSchema = {
           </div>
 
           <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
-            <a href="/work" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+            <a href="/work/" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Portfolio</span>
                 <span class="text-xs text-text-muted font-mono">/work</span>
@@ -243,7 +243,7 @@ const sitemapSchema = {
           </div>
 
           <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group sm:col-span-2 lg:col-span-1">
-            <a href="/contact" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+            <a href="/contact/" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Consultation</span>
                 <span class="text-xs text-text-muted font-mono">/contact</span>
@@ -277,7 +277,7 @@ const sitemapSchema = {
             </div>
           </div>
           <a
-            href="/services"
+            href="/services/"
             class="text-xs sm:text-sm font-medium text-brand-primary hover:text-brand-hover inline-flex items-center gap-1.5 self-start sm:self-auto"
           >
             <span>View Services Overview</span>
@@ -290,7 +290,7 @@ const sitemapSchema = {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {SERVICES.map((service) => (
             <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
-              <a href={`/services/${service.slug}`} class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+              <a href={`/services/${service.slug}/`} class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
                 <div class="flex items-center justify-between mb-3">
                   <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-primary/10 text-brand-primary">
                     {service.badge}
@@ -329,7 +329,7 @@ const sitemapSchema = {
             </div>
           </div>
           <a
-            href="/blog"
+            href="/blog/"
             class="text-xs sm:text-sm font-medium text-brand-primary hover:text-brand-hover inline-flex items-center gap-1.5 self-start sm:self-auto"
           >
             <span>View All Guides (/blog)</span>
@@ -342,7 +342,7 @@ const sitemapSchema = {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {BLOG_POSTS.map((post) => (
             <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
-              <a href={`/blog/${post.slug}`} class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+              <a href={`/blog/${post.slug}/`} class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-[11px] font-semibold text-brand-primary">{post.category}</span>
                   <span class="text-xs text-text-muted">{post.readTime}</span>
@@ -379,7 +379,7 @@ const sitemapSchema = {
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
-            <a href="/privacy" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+            <a href="/privacy/" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Compliance</span>
                 <span class="text-xs text-text-muted font-mono">/privacy</span>
@@ -392,7 +392,7 @@ const sitemapSchema = {
           </div>
 
           <div class="sitemap-card bg-surface-1 border border-hairline rounded-lg p-5 hover:border-brand-primary/60 transition-all group">
-            <a href="/terms" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+            <a href="/terms/" class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary">Contract</span>
                 <span class="text-xs text-text-muted font-mono">/terms</span>
@@ -478,7 +478,7 @@ const sitemapSchema = {
           Chat on WhatsApp
         </a>
         <a
-          href="/contact"
+          href="/contact/"
           class="min-h-[44px] px-5 py-2.5 rounded-lg border border-hairline bg-surface-2 text-text-primary font-semibold text-sm hover:border-brand-primary transition-colors inline-flex items-center"
         >
           Contact Form

@@ -33,7 +33,7 @@ import { SERVICE_GROUPS } from '../../data/services';
           aria-label="Services Menu"
         >
           <div class="p-6 md:p-8">
-            <a href="/services" class="desktop-dropdown-link mb-6 inline-flex text-sm font-semibold text-brand-primary hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Explore all services <span aria-hidden="true" class="ml-1">&rarr;</span></a>
+            <a href="/services/" class="desktop-dropdown-link mb-6 inline-flex text-sm font-semibold text-brand-primary hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Explore all services <span aria-hidden="true" class="ml-1">&rarr;</span></a>
             <div class="grid grid-cols-2 gap-6 md:gap-10">
               {SERVICE_GROUPS.map((group) => (
                 <div>
@@ -41,7 +41,7 @@ import { SERVICE_GROUPS } from '../../data/services';
                   <ul class="space-y-3">
                     {group.services.map((service) => (
                       <li>
-                        <a href={`/services/${service.slug}`} class="text-sm font-medium text-text-primary hover:text-brand-hover transition-colors block desktop-dropdown-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
+                        <a href={`/services/${service.slug}/`} class="text-sm font-medium text-text-primary hover:text-brand-hover transition-colors block desktop-dropdown-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">
                           {service.title}
                         </a>
                       </li>
@@ -54,11 +54,11 @@ import { SERVICE_GROUPS } from '../../data/services';
         </div>
       </div>
       
-      <a href="/work" class="text-sm font-medium text-text-body hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Our Work</a>
-      <a href="/about" class="text-sm font-medium text-text-body hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">About</a>
-      <a href="/why-choose-us" class="text-sm font-medium text-text-body hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Why Us</a>
-      <a href="/blog" class="text-sm font-medium text-text-body hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Blog & Insights</a>
-      <a href="/contact" class="text-sm font-semibold bg-button-fill text-button-text px-4 py-2 rounded-full hover:bg-button-hover transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary whitespace-nowrap">
+      <a href="/work/" class="text-sm font-medium text-text-body hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Our Work</a>
+      <a href="/about/" class="text-sm font-medium text-text-body hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">About</a>
+      <a href="/why-choose-us/" class="text-sm font-medium text-text-body hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Why Us</a>
+      <a href="/blog/" class="text-sm font-medium text-text-body hover:text-brand-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Blog & Insights</a>
+      <a href="/contact/" class="text-sm font-semibold bg-button-fill text-button-text px-4 py-2 rounded-full hover:bg-button-hover transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary whitespace-nowrap">
         Start a Project
       </a>
       <ThemeToggle id="header-theme-toggle" />

@@ -34,7 +34,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
   "name": "SKYON IT SOLUTIONS",
-  "url": SITE.url,
+  "url": `${SITE.url}/`,
   "logo": `${SITE.url}/favicon.svg`,
   "image": `${SITE.url}/og-image.jpg`,
   "email": SITE.email,
@@ -57,7 +57,7 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "SKYON IT SOLUTIONS",
-  "url": SITE.url,
+  "url": `${SITE.url}/`,
   "description": SITE.description
 };
 ---
@@ -110,7 +110,7 @@ const websiteSchema = {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />

@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://skyonitsolutions.com/sitemap-index.xml
-Sitemap: https://skyonitsolutions.com/sitemap.xml

@@ -55,7 +55,7 @@ const SHORT_DESCRIPTIONS: Record<string, string> = {
         const desc = SHORT_DESCRIPTIONS[service.slug] || service.description;
         return (
           <a
-            href={`/services/${service.slug}`}
+            href={`/services/${service.slug}/`}
             class="motion-click service-card group block bg-surface-1/90 backdrop-blur-md border border-hairline hover:border-brand-primary/80 rounded-2xl p-7 sm:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary flex flex-col justify-between"
             style={`--card-index: ${idx};`}
           >

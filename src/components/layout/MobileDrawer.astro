@@ -60,7 +60,7 @@ import { SERVICE_GROUPS } from '../../data/services';
           role="region" 
           aria-label="Services Submenu"
         >
-          <a href="/services" class="text-base sm:text-lg font-bold text-brand-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded py-1.5 inline-flex items-center min-h-[44px]">
+          <a href="/services/" class="text-base sm:text-lg font-bold text-brand-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded py-1.5 inline-flex items-center min-h-[44px]">
             Explore all services <span aria-hidden="true" class="ml-1">&rarr;</span>
           </a>
           
@@ -70,7 +70,7 @@ import { SERVICE_GROUPS } from '../../data/services';
               <ul class="flex flex-col">
                 {group.services.map((service) => (
                   <li>
-                    <a href={`/services/${service.slug}`} class="flex items-center min-h-[44px] text-base sm:text-lg font-medium text-text-body hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded py-1.5">
+                    <a href={`/services/${service.slug}/`} class="flex items-center min-h-[44px] text-base sm:text-lg font-medium text-text-body hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded py-1.5">
                       {service.title}
                     </a>
                   </li>
@@ -81,13 +81,13 @@ import { SERVICE_GROUPS } from '../../data/services';
         </div>
       </div>
 
-      <a href="/work" class="text-xl sm:text-2xl font-semibold text-text-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Our Work</a>
-      <a href="/about" class="text-xl sm:text-2xl font-semibold text-text-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">About</a>
-      <a href="/why-choose-us" class="text-xl sm:text-2xl font-semibold text-text-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Why Us</a>
-      <a href="/blog" class="text-xl sm:text-2xl font-semibold text-text-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Blog & Insights</a>
+      <a href="/work/" class="text-xl sm:text-2xl font-semibold text-text-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Our Work</a>
+      <a href="/about/" class="text-xl sm:text-2xl font-semibold text-text-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">About</a>
+      <a href="/why-choose-us/" class="text-xl sm:text-2xl font-semibold text-text-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Why Us</a>
+      <a href="/blog/" class="text-xl sm:text-2xl font-semibold text-text-primary hover:text-brand-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded">Blog & Insights</a>
       
       <div class="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-hairline">
-        <a href="/contact" class="block w-full text-center text-base sm:text-lg font-semibold bg-button-fill text-button-text px-4 sm:px-6 py-3 rounded-full hover:bg-button-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+        <a href="/contact/" class="block w-full text-center text-base sm:text-lg font-semibold bg-button-fill text-button-text px-4 sm:px-6 py-3 rounded-full hover:bg-button-hover transition-colors drawer-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
           Start a Project
         </a>
       </div>

@@ -562,13 +562,13 @@ export const BLOG_POSTS: BlogPost[] = [
           {
             heading: '3. Audit your billing software first',
             paragraphs: [
-              'Check whether your current software already exports a clean CSV or Excel stock list. Knowing what you have prevents paying for custom features you don\'t need. If you are unsure whether to extend existing tools or build something tailored, our guide on <a href="/blog/when-custom-software-makes-sense" class="text-brand-primary underline hover:text-brand-hover">when a business should consider custom software</a> breaks down that trade-off.',
+              'Check whether your current software already exports a clean CSV or Excel stock list. Knowing what you have prevents paying for custom features you don\'t need. If you are unsure whether to extend existing tools or build something tailored, our guide on <a href="/blog/when-custom-software-makes-sense/" class="text-brand-primary underline hover:text-brand-hover">when a business should consider custom software</a> breaks down that trade-off.',
             ],
           },
           {
             heading: '4. Prioritize speed and mobile usability',
             paragraphs: [
-              'Patients and inspectors will open your link on a phone over 4G/5G. Skip heavy animations—focus on fast, reliable loading on mobile networks, readable text, and a counter QR code. You can also see our checklist on <a href="/blog/plan-a-business-website" class="text-brand-primary underline hover:text-brand-hover">planning a business website around what visitors need to do</a>.',
+              'Patients and inspectors will open your link on a phone over 4G/5G. Skip heavy animations—focus on fast, reliable loading on mobile networks, readable text, and a counter QR code. You can also see our checklist on <a href="/blog/plan-a-business-website/" class="text-brand-primary underline hover:text-brand-hover">planning a business website around what visitors need to do</a>.',
             ],
           },
           {
@@ -583,21 +583,21 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Turn a Mandate Into a Local Growth Asset',
         paragraphs: [
           'A pharmacy website shouldn\'t be an expensive e-commerce platform you don\'t need—nor a slow, broken template that costs more to maintain than it\'s worth. Done right, a clean website solves your disclosure needs and helps nearby patients find your store on Google and message you directly.',
-          'At <strong>SKYON IT Solutions</strong>, we engineer fast, low-maintenance <a href="/services/website-development" class="text-brand-primary underline hover:text-brand-hover">websites</a> and <a href="/services/custom-software" class="text-brand-primary underline hover:text-brand-hover">automated workflows</a> for clinics, pharmacies, and local businesses across Noida, Ghaziabad, and Uttar Pradesh—without agency bloat. For medical stores, we build:',
+          'At <strong>SKYON IT Solutions</strong>, we engineer fast, low-maintenance <a href="/services/website-development/" class="text-brand-primary underline hover:text-brand-hover">websites</a> and <a href="/services/custom-software/" class="text-brand-primary underline hover:text-brand-hover">automated workflows</a> for clinics, pharmacies, and local businesses across Noida, Ghaziabad, and Uttar Pradesh—without agency bloat. For medical stores, we build:',
         ],
         points: [
           'Fast, mobile-first websites optimized for reliable loading on mobile networks.',
           'Structured disclosure sections for drug licences, premises details, and registered pharmacist profiles.',
           'Frictionless weekly stock updates via simple CSV/Excel uploads or lightweight portals—where supported by your existing billing software—cutting out manual data entry.',
           'Direct-to-WhatsApp patient inquiry buttons &amp; counter QR codes so customers can check medicine availability in one tap.',
-          '<a href="/services/seo" class="text-brand-primary underline hover:text-brand-hover">Technical &amp; Local SEO foundations</a> (including schema markup) so your verified store shows up when nearby patients search on Google.',
+          '<a href="/services/seo/" class="text-brand-primary underline hover:text-brand-hover">Technical &amp; Local SEO foundations</a> (including schema markup) so your verified store shows up when nearby patients search on Google.',
         ],
         subsections: [
           {
             heading: 'Disclaimer',
             paragraphs: [
               'SKYON IT Solutions is a technology and digital growth partner, not a legal or regulatory advisor. We engineer websites and workflows based on the details and formats you approve and do not certify legal compliance.',
-              'Ready to get your pharmacy online the smart way? Visit <a href="https://skyonitsolutions.com/" class="text-brand-primary underline hover:text-brand-hover">https://skyonitsolutions.com/</a>, explore our <a href="/services" class="text-brand-primary underline hover:text-brand-hover">services</a>, use our <a href="/contact" class="text-brand-primary underline hover:text-brand-hover">contact page</a>, or <a href="https://wa.me/917014865202" target="_blank" rel="noopener noreferrer" class="text-brand-primary underline hover:text-brand-hover">message us directly on WhatsApp</a> for a free, zero-commitment consultation.',
+              'Ready to get your pharmacy online the smart way? Visit <a href="https://skyonitsolutions.com/" class="text-brand-primary underline hover:text-brand-hover">https://skyonitsolutions.com/</a>, explore our <a href="/services/" class="text-brand-primary underline hover:text-brand-hover">services</a>, use our <a href="/contact/" class="text-brand-primary underline hover:text-brand-hover">contact page</a>, or <a href="https://wa.me/917014865202" target="_blank" rel="noopener noreferrer" class="text-brand-primary underline hover:text-brand-hover">message us directly on WhatsApp</a> for a free, zero-commitment consultation.',
             ],
           },
         ],
@@ -714,13 +714,13 @@ export const BLOG_POSTS: BlogPost[] = [
               {
                 heading: '3. पहले अपने बिलिंग सॉफ्टवेयर की जाँच करें',
                 paragraphs: [
-                  'देखें कि क्या आपका मौजूदा बिलिंग सॉफ्टवेयर साफ CSV/Excel स्टॉक सूची एक्सपोर्ट कर सकता है। पहले से मौजूद सुविधाओं को समझने से अनावश्यक कस्टम फीचर्स पर खर्च बचता है। यदि आप यह तय करना चाहते हैं कि मौजूदा टूल को आगे बढ़ाएँ या नया सिस्टम बनवाएँ, तो हमारी गाइड <a href="/blog/when-custom-software-makes-sense" class="text-brand-primary underline hover:text-brand-hover">कस्टम सॉफ्टवेयर कब विचार करना चाहिए</a> पढ़ सकते हैं।',
+                  'देखें कि क्या आपका मौजूदा बिलिंग सॉफ्टवेयर साफ CSV/Excel स्टॉक सूची एक्सपोर्ट कर सकता है। पहले से मौजूद सुविधाओं को समझने से अनावश्यक कस्टम फीचर्स पर खर्च बचता है। यदि आप यह तय करना चाहते हैं कि मौजूदा टूल को आगे बढ़ाएँ या नया सिस्टम बनवाएँ, तो हमारी गाइड <a href="/blog/when-custom-software-makes-sense/" class="text-brand-primary underline hover:text-brand-hover">कस्टम सॉफ्टवेयर कब विचार करना चाहिए</a> पढ़ सकते हैं।',
                 ],
               },
               {
                 heading: '4. स्पीड और मोबाइल उपयोगिता को प्राथमिकता दें',
                 paragraphs: [
-                  'मरीज़ और निरीक्षक अधिकतर आपका लिंक मोबाइल नेटवर्क पर फोन में खोलेंगे। भारी एनिमेशन से बचें—मोबाइल नेटवर्क पर तेज़ व भरोसेमंद लोडिंग, पढ़ने में आसान टेक्स्ट और काउंटर पर QR code पर ध्यान दें। वेबसाइट संरचना के लिए आप हमारी गाइड <a href="/blog/plan-a-business-website" class="text-brand-primary underline hover:text-brand-hover">आगंतुकों की ज़रूरत के अनुसार बिज़नेस वेबसाइट कैसे प्लान करें</a> भी देख सकते हैं।',
+                  'मरीज़ और निरीक्षक अधिकतर आपका लिंक मोबाइल नेटवर्क पर फोन में खोलेंगे। भारी एनिमेशन से बचें—मोबाइल नेटवर्क पर तेज़ व भरोसेमंद लोडिंग, पढ़ने में आसान टेक्स्ट और काउंटर पर QR code पर ध्यान दें। वेबसाइट संरचना के लिए आप हमारी गाइड <a href="/blog/plan-a-business-website/" class="text-brand-primary underline hover:text-brand-hover">आगंतुकों की ज़रूरत के अनुसार बिज़नेस वेबसाइट कैसे प्लान करें</a> भी देख सकते हैं।',
                 ],
               },
               {
@@ -735,21 +735,21 @@ export const BLOG_POSTS: BlogPost[] = [
             heading: 'इस आवश्यकता को स्थानीय ग्रोथ एसेट में बदलें',
             paragraphs: [
               'फार्मेसी की वेबसाइट कोई महंगा ई-कॉमर्स प्लेटफॉर्म होना ज़रूरी नहीं है जिसकी आपको आवश्यकता न हो—और न ही कोई धीमा, खराब टेम्पलेट जिसका रखरखाव महंगा पड़े। सही तरीके से बनाई गई एक साफ वेबसाइट आपकी जानकारी साझा करने की ज़रूरत पूरी करती है और आसपास के मरीज़ों को Google पर आपका स्टोर खोजने व सीधे संदेश भेजने में मदद करती है।',
-              '<strong>SKYON IT Solutions</strong> में हम नोएडा, गाज़ियाबाद और पूरे उत्तर प्रदेश में क्लिनिक, फार्मेसी और स्थानीय व्यवसायों के लिए तेज़, कम रखरखाव वाली <a href="/services/website-development" class="text-brand-primary underline hover:text-brand-hover">वेबसाइट्स</a> और <a href="/services/custom-software" class="text-brand-primary underline hover:text-brand-hover">ऑटोमेटेड वर्कफ़्लो</a> तैयार करते हैं—बिना अनावश्यक एजेंसी खर्च के। मेडिकल स्टोरों के लिए हम बनाते हैं:',
+              '<strong>SKYON IT Solutions</strong> में हम नोएडा, गाज़ियाबाद और पूरे उत्तर प्रदेश में क्लिनिक, फार्मेसी और स्थानीय व्यवसायों के लिए तेज़, कम रखरखाव वाली <a href="/services/website-development/" class="text-brand-primary underline hover:text-brand-hover">वेबसाइट्स</a> और <a href="/services/custom-software/" class="text-brand-primary underline hover:text-brand-hover">ऑटोमेटेड वर्कफ़्लो</a> तैयार करते हैं—बिना अनावश्यक एजेंसी खर्च के। मेडिकल स्टोरों के लिए हम बनाते हैं:',
             ],
             points: [
               'मोबाइल नेटवर्क पर भरोसेमंद लोडिंग के लिए अनुकूलित तेज़, मोबाइल-फर्स्ट वेबसाइट्स।',
               'ड्रग लाइसेंस, परिसर विवरण और रजिस्टर्ड फार्मासिस्ट प्रोफाइल के लिए स्पष्ट और व्यवस्थित सेक्शन।',
               'जहाँ आपका मौजूदा बिलिंग सॉफ्टवेयर इसका समर्थन करता हो, वहाँ सरल CSV/Excel अपलोड या हल्के पोर्टल के ज़रिए आसान साप्ताहिक स्टॉक अपडेट।',
               'एक टैप में दवा की उपलब्धता पूछने के लिए सीधे WhatsApp पूछताछ बटन और काउंटर QR code।',
-              '<a href="/services/seo" class="text-brand-primary underline hover:text-brand-hover">टेक्निकल और लोकल SEO की बुनियाद</a> (स्कीमा मार्कअप सहित), ताकि आसपास के मरीज़ Google पर खोजते समय आपका सत्यापित स्टोर देख सकें।',
+              '<a href="/services/seo/" class="text-brand-primary underline hover:text-brand-hover">टेक्निकल और लोकल SEO की बुनियाद</a> (स्कीमा मार्कअप सहित), ताकि आसपास के मरीज़ Google पर खोजते समय आपका सत्यापित स्टोर देख सकें।',
             ],
             subsections: [
               {
                 heading: 'अस्वीकरण (Disclaimer)',
                 paragraphs: [
                   'SKYON IT Solutions एक टेक्नोलॉजी और डिजिटल ग्रोथ पार्टनर है, न कि कोई कानूनी या नियामक सलाहकार। हम आपके द्वारा स्वीकृत विवरण और प्रारूपों के आधार पर वेबसाइट्स और वर्कफ़्लो तैयार करते हैं और कानूनी अनुपालन (legal compliance) को प्रमाणित नहीं करते हैं।',
-                  'क्या आप अपनी फार्मेसी को समझदारी से ऑनलाइन लाने के लिए तैयार हैं? नि:शुल्क और बिना किसी बाध्यता के परामर्श के लिए <a href="https://skyonitsolutions.com/" class="text-brand-primary underline hover:text-brand-hover">https://skyonitsolutions.com/</a> पर जाएँ, हमारी <a href="/services" class="text-brand-primary underline hover:text-brand-hover">सेवाएँ</a> देखें, हमारे <a href="/contact" class="text-brand-primary underline hover:text-brand-hover">संपर्क पेज</a> का उपयोग करें, या सीधे <a href="https://wa.me/917014865202" target="_blank" rel="noopener noreferrer" class="text-brand-primary underline hover:text-brand-hover">WhatsApp पर संदेश भेजें</a>।',
+                  'क्या आप अपनी फार्मेसी को समझदारी से ऑनलाइन लाने के लिए तैयार हैं? नि:शुल्क और बिना किसी बाध्यता के परामर्श के लिए <a href="https://skyonitsolutions.com/" class="text-brand-primary underline hover:text-brand-hover">https://skyonitsolutions.com/</a> पर जाएँ, हमारी <a href="/services/" class="text-brand-primary underline hover:text-brand-hover">सेवाएँ</a> देखें, हमारे <a href="/contact/" class="text-brand-primary underline hover:text-brand-hover">संपर्क पेज</a> का उपयोग करें, या सीधे <a href="https://wa.me/917014865202" target="_blank" rel="noopener noreferrer" class="text-brand-primary underline hover:text-brand-hover">WhatsApp पर संदेश भेजें</a>।',
                 ],
               },
             ],

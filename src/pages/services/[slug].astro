@@ -18,14 +18,14 @@ const { service } = Astro.props;
 
 const title = `${service.title} | SKYON IT SOLUTIONS`;
 const description = service.description;
-const currentUrl = `${SITE.url}/services/${service.slug}`;
+const currentUrl = `${SITE.url}/services/${service.slug}/`;
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE.url },
-    { "@type": "ListItem", "position": 2, "name": "Services", "item": `${SITE.url}/#services` },
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE.url}/` },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": `${SITE.url}/services/` },
     { "@type": "ListItem", "position": 3, "name": service.title, "item": currentUrl }
   ]
 };
@@ -37,7 +37,7 @@ const serviceSchema = {
   "provider": { 
     "@type": "Organization", 
     "name": "SKYON IT SOLUTIONS", 
-    "url": SITE.url,
+    "url": `${SITE.url}/`,
     "telephone": SITE.phone,
     "email": SITE.email
   },
@@ -60,7 +60,7 @@ const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
       <ol class="flex items-center gap-2 flex-wrap">
         <li><a href="/" class="hover:text-brand-hover transition-colors">Home</a></li>
         <li><span aria-hidden="true">/</span></li>
-        <li><a href="/#services" class="hover:text-brand-hover transition-colors">Services</a></li>
+        <li><a href="/services/" class="hover:text-brand-hover transition-colors">Services</a></li>
         <li><span aria-hidden="true">/</span></li>
         <li class="text-text-primary font-medium" aria-current="page">{service.shortTitle}</li>
       </ol>
@@ -281,7 +281,7 @@ const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
         <p class="text-text-body text-sm">We provide clear consultations, data-backed architecture recommendations, and realistic timelines.</p>
       </div>
       <div class="flex items-center gap-3 shrink-0 w-full sm:w-auto">
-        <a href="/contact" class="w-full sm:w-auto text-center bg-button-fill text-button-text px-6 py-3 rounded-full font-bold hover:bg-button-hover transition-colors shadow-sm min-h-[44px] flex items-center justify-center">
+        <a href="/contact/" class="w-full sm:w-auto text-center bg-button-fill text-button-text px-6 py-3 rounded-full font-bold hover:bg-button-hover transition-colors shadow-sm min-h-[44px] flex items-center justify-center">
           Start a Project
         </a>
       </div>
@@ -292,7 +292,7 @@ const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
       <h3 class="text-xs font-bold text-text-disabled uppercase tracking-widest mb-4">Explore Other IT Services</h3>
       <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
         {otherServices.map((s) => (
-          <a href={`/services/${s.slug}`} class="text-brand-primary hover:text-brand-hover transition-colors">
+          <a href={`/services/${s.slug}/`} class="text-brand-primary hover:text-brand-hover transition-colors">
             {s.title} &rarr;
           </a>
         ))}

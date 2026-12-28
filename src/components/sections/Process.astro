@@ -40,6 +40,8 @@ const steps = [
     alt=""
     aria-hidden="true"
     class="process-background"
+    widths={[480, 768, 1280, 1920]}
+    sizes="100vw"
     loading="lazy"
   />
 
@@ -165,6 +167,14 @@ const steps = [
     color: var(--color-brand-primary);
     line-height: 1;
     margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 48rem) {
+    .process-step {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--color-surface-1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

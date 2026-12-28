@@ -14,6 +14,8 @@ const { isPage = false } = Astro.props;
     alt=""
     aria-hidden="true"
     class="why-background"
+    widths={[480, 768, 1280, 1920]}
+    sizes="100vw"
     loading={isPage ? 'eager' : 'lazy'}
   />
   <div class="why-layout">

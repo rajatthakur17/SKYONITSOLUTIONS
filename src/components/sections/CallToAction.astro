@@ -1,8 +1,19 @@
 ---
 // CallToAction Section
+import { Image } from 'astro:assets';
+import earthriseBackground from '../../../backgoundim/Futuristic Earthrise Over Connected City.png';
 ---
 
 <section class="skyon-cta" aria-label="Get started">
+  <Image
+    src={earthriseBackground}
+    alt=""
+    aria-hidden="true"
+    class="skyon-cta-background"
+    widths={[480, 768, 1280, 1600]}
+    sizes="100vw"
+    loading="lazy"
+  />
   <div class="skyon-cta__inner">
     <div class="skyon-cta__content">
 
@@ -60,11 +71,19 @@
     min-height: 640px;
     display: flex;
     align-items: center;
-    background:
-      var(--overlay-cta),
-      url("/brand/futuristic-earthrise.png") center right / cover no-repeat;
     background-color: var(--color-canvas);
     font-family: inherit;
+  }
+
+  .skyon-cta-background {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    pointer-events: none;
   }
 
   .skyon-cta::before {
@@ -73,8 +92,9 @@
     inset: 0;
     background:
       radial-gradient(circle at 76% 43%, rgba(92, 194, 255, 0.05), transparent 28%),
-      radial-gradient(circle at 52% 75%, rgba(92, 194, 255, 0.05), transparent 30%);
-    z-index: 1;
+      radial-gradient(circle at 52% 75%, rgba(92, 194, 255, 0.05), transparent 30%),
+      var(--overlay-cta);
+    z-index: -1;
     pointer-events: none;
   }
 
@@ -229,9 +249,13 @@
     .skyon-cta {
       min-height: auto;
       padding: 30px 0;
+    }
+
+    .skyon-cta::before {
       background:
-        var(--overlay-cta-mobile),
-        url("/brand/futuristic-earthrise.png") center right / cover no-repeat;
+        radial-gradient(circle at 76% 43%, rgba(92, 194, 255, 0.05), transparent 28%),
+        radial-gradient(circle at 52% 75%, rgba(92, 194, 255, 0.05), transparent 30%),
+        var(--overlay-cta-mobile);
     }
 
     .skyon-cta__inner {

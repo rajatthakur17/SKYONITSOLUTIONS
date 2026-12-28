@@ -311,6 +311,14 @@
     };
   }
 
-  setupSmokeWave();
-  document.addEventListener('astro:page-load', setupSmokeWave);
+  function scheduleSmokeWave() {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => setupSmokeWave(), { timeout: 2000 });
+    } else {
+      setTimeout(setupSmokeWave, 300);
+    }
+  }
+
+  scheduleSmokeWave();
+  document.addEventListener('astro:page-load', scheduleSmokeWave);
 </script>

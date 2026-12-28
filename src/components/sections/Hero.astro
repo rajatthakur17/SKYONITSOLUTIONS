@@ -9,7 +9,12 @@ import skylineBackground from '../../../backgoundim/Futuristic Skyline with Neon
     alt=""
     aria-hidden="true"
     class="hero-background"
+    widths={[480, 768, 1280, 1920]}
+    sizes="100vw"
+    quality={72}
     loading="eager"
+    fetchpriority="high"
+    decoding="async"
   />
 
   <div class="hero-layout">
@@ -264,12 +269,16 @@ import skylineBackground from '../../../backgoundim/Futuristic Skyline with Neon
   }
 
   .hero-animate {
-    animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fadeUpIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .hero-animate-1 { animation-delay: 0.05s; }
-  .hero-animate-2 { animation-delay: 0.2s;  }
-  .hero-animate-3 { animation-delay: 0.35s; }
-  .hero-animate-4 { animation-delay: 0.5s;  }
+  .hero-animate-1,
+  .hero-animate-2 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .hero-animate-3 { animation-delay: 0.08s; }
+  .hero-animate-4 { animation-delay: 0.16s; }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-animate {

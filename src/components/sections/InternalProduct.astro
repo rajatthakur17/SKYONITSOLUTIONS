@@ -17,6 +17,8 @@ const { isPage = false } = Astro.props;
       alt=""
       aria-hidden="true"
       class="work-background"
+      widths={[480, 768, 1280, 1920]}
+      sizes="100vw"
       loading="lazy"
     />
   )}
@@ -108,6 +110,8 @@ const { isPage = false } = Astro.props;
                     <Image
                       src={myMarriageBiodataImg}
                       alt={item.imageAlt}
+                      widths={[400, 720]}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       loading="lazy"
                       decoding="async"
                       class="w-full h-full object-cover object-top opacity-95 hover:scale-102 transition-transform duration-500"
@@ -122,7 +126,7 @@ const { isPage = false } = Astro.props;
                       <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-primary mb-1">
                         {item.clientBadge}
                       </span>
-                      <h4 class="text-xl font-extrabold text-text-primary mb-2">{item.title}</h4>
+                      <p class="text-xl font-extrabold text-text-primary mb-2">{item.title}</p>
                       <p class="text-xs text-text-muted max-w-[20rem] leading-relaxed mb-4">
                         {item.summary}
                       </p>

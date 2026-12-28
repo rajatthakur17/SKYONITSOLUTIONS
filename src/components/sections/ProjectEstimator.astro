@@ -8,16 +8,15 @@ const { phone = '917014865202' } = Astro.props;
 ---
 
 <section id="estimator" data-phone={phone} class="estimator-section py-20 md:py-28 px-4 md:px-8 border-b border-hairline relative overflow-hidden" aria-label="Interactive Project Scope Calculator">
-  <!-- Ambient background glow -->
+  <!-- Ambient background glow (radial gradients instead of heavy blur filters) -->
   <div class="absolute inset-0 pointer-events-none -z-10" aria-hidden="true">
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[380px] bg-brand-primary/10 rounded-full blur-[150px]"></div>
-    <div class="absolute bottom-10 right-10 w-[500px] h-[300px] bg-brand-primary/5 rounded-full blur-[130px]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_25%,rgba(92,194,255,0.09),transparent)]"></div>
   </div>
 
   <div class="max-w-[76rem] mx-auto">
     <!-- Header -->
     <div class="text-center max-w-[48rem] mx-auto mb-12 md:mb-16">
-      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-surface-2/60 backdrop-blur-md text-brand-primary border border-hairline text-xs font-bold tracking-widest uppercase rounded-full mb-4 shadow-xs">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-surface-2/60 md:backdrop-blur-md text-brand-primary border border-hairline text-xs font-bold tracking-widest uppercase rounded-full mb-4 shadow-xs">
         <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
         Interactive Scope &amp; Timeline Calculator
       </span>
@@ -59,7 +58,7 @@ const { phone = '917014865202' } = Astro.props;
       <div class="lg:col-span-7 flex flex-col gap-6">
         
         <!-- Step 1: Service Type -->
-        <div class="estimator-group p-4 sm:p-6 rounded-2xl bg-surface-1/90 border border-hairline backdrop-blur-md shadow-lg">
+        <div class="estimator-group p-4 sm:p-6 rounded-2xl bg-surface-1 border border-hairline md:backdrop-blur-md shadow-lg">
           <div class="flex items-center justify-between mb-4">
             <label class="text-xs font-bold uppercase tracking-wider text-brand-primary flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
@@ -124,7 +123,7 @@ const { phone = '917014865202' } = Astro.props;
         </div>
 
         <!-- Step 2: Scale & Stage -->
-        <div class="estimator-group p-4 sm:p-6 rounded-2xl bg-surface-1/90 border border-hairline backdrop-blur-md shadow-lg">
+        <div class="estimator-group p-4 sm:p-6 rounded-2xl bg-surface-1 border border-hairline md:backdrop-blur-md shadow-lg">
           <div class="flex items-center justify-between mb-4">
             <label class="text-xs font-bold uppercase tracking-wider text-brand-primary flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
@@ -170,7 +169,7 @@ const { phone = '917014865202' } = Astro.props;
         </div>
 
         <!-- Step 3: Add-ons & Integrations -->
-        <div class="estimator-group p-4 sm:p-6 rounded-2xl bg-surface-1/90 border border-hairline backdrop-blur-md shadow-lg">
+        <div class="estimator-group p-4 sm:p-6 rounded-2xl bg-surface-1 border border-hairline md:backdrop-blur-md shadow-lg">
           <div class="flex items-center justify-between mb-4">
             <label class="text-xs font-bold uppercase tracking-wider text-brand-primary flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
@@ -229,7 +228,7 @@ const { phone = '917014865202' } = Astro.props;
 
       <!-- Right Column: Live Proposal Card (5 cols) -->
       <div class="lg:col-span-5 sticky top-24">
-        <div class="p-5 sm:p-6 md:p-8 rounded-2xl bg-surface-1 border border-border-strong shadow-2xl backdrop-blur-xl relative overflow-hidden">
+        <div class="p-5 sm:p-6 md:p-8 rounded-2xl bg-surface-1 border border-border-strong shadow-2xl lg:backdrop-blur-xl relative overflow-hidden">
           
           <!-- Glowing decorative accent -->
           <div class="absolute -top-12 -right-12 w-44 h-44 bg-brand-primary/10 rounded-full blur-2xl pointer-events-none"></div>
@@ -714,11 +713,19 @@ const { phone = '917014865202' } = Astro.props;
     updateSummary();
   }
 
-  // Safe multi-lifecycle execution
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initEstimator);
-  } else {
-    initEstimator();
+  // Safe multi-lifecycle execution (deferred until idle to avoid blocking initial paint)
+  function scheduleEstimator() {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => initEstimator(), { timeout: 2000 });
+    } else {
+      setTimeout(initEstimator, 200);
+    }
   }
-  document.addEventListener('astro:page-load', initEstimator);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleEstimator);
+  } else {
+    scheduleEstimator();
+  }
+  document.addEventListener('astro:page-load', scheduleEstimator);
 </script>

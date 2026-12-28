@@ -32,6 +32,9 @@ const SHORT_DESCRIPTIONS: Record<string, string> = {
     alt=""
     aria-hidden="true"
     class="services-background"
+    widths={[480, 768, 1280, 1920]}
+    sizes="100vw"
+    quality={72}
     loading={isPage ? 'eager' : 'lazy'}
   />
 
@@ -241,6 +244,14 @@ const SHORT_DESCRIPTIONS: Record<string, string> = {
       opacity: 1;
       margin-bottom: 1rem;
       overflow: visible;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .service-card {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background-color: var(--color-surface-1);
     }
   }
 

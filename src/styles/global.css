@@ -251,6 +251,12 @@ html[data-theme="light"] .backdrop-12-footer {
     width: 100%;
     position: relative;
   }
+
+  main > section:nth-of-type(n + 4),
+  footer.site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 600px;
+  }
   
   img, svg, video {
     max-width: 100%;

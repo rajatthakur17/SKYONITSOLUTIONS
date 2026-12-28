@@ -77,14 +77,30 @@ const websiteSchema = {
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#07141F" />
     
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JXL8LEK0Q"></script>
+    <!-- Google tag (gtag.js) - deferred until idle/interaction to protect LCP & TBT -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-3JXL8LEK0Q');
+
+      (function() {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3JXL8LEK0Q';
+          document.head.appendChild(s);
+        }
+        window.addEventListener('load', function() {
+          setTimeout(loadGtag, 5000);
+        }, { once: true });
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+          window.addEventListener(evt, loadGtag, { once: true, passive: true });
+        });
+      })();
     </script>
     
     <script is:inline>

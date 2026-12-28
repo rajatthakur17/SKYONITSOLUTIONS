@@ -5,10 +5,11 @@ import symbolLogoHeader from "../../assets/SYMBOL-header.png";
 
 interface Props {
   variant?: 'header' | 'footer' | 'default';
+  loading?: 'eager' | 'lazy';
   class?: string;
 }
 
-const { variant = 'header', class: className = '' } = Astro.props;
+const { variant = 'header', loading = variant === 'header' ? 'eager' : 'lazy', class: className = '' } = Astro.props;
 const logoSrc = variant === 'footer' ? symbolLogo : symbolLogoHeader;
 ---
 
@@ -21,8 +22,12 @@ const logoSrc = variant === 'footer' ? symbolLogo : symbolLogoHeader;
   <Image
     src={logoSrc}
     alt="SKYON IT Solutions"
+    widths={[140, 280]}
+    sizes="(max-width: 768px) 128px, 140px"
+    quality={80}
     class="h-11 md:h-14 w-auto object-contain relative z-50"
     style="mix-blend-mode: normal !important; filter: none !important;"
-    loading="eager"
+    loading={loading}
+    decoding="async"
   />
 </a>

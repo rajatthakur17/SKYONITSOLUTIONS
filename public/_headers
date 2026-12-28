@@ -3,3 +3,15 @@ https://skyon-it-solutions.pages.dev/*
 
 https://:version.skyon-it-solutions.pages.dev/*
   X-Robots-Tag: noindex
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000
+
+/brand/*
+  Cache-Control: public, max-age=2592000
+
+/site.webmanifest
+  Cache-Control: public, max-age=86400

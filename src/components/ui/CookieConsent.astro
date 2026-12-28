@@ -1,0 +1,132 @@
+---
+// CookieConsent.astro — Lightweight, non-blocking analytics consent banner
+// Respects browser Do Not Track (DNT) and updates Google Consent Mode v2
+---
+
+<aside
+  id="cookie-consent-banner"
+  class="hidden fixed bottom-[78px] left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-[34rem] z-40 rounded-lg border border-hairline bg-surface-1 p-4"
+  aria-label="Cookie and analytics preferences"
+>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="text-xs leading-relaxed text-text-body">
+      <p class="font-bold text-text-primary mb-0.5">Privacy &amp; Analytics</p>
+      <p>
+        We use cookieless telemetry and optional Google Analytics cookies to improve site performance.
+        <a
+          href="/privacy/"
+          class="text-brand-primary hover:text-brand-hover underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded"
+        >
+          Privacy Policy
+        </a>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        id="cookie-decline-btn"
+        class="min-h-[44px] px-3.5 py-2 rounded-lg border border-border-strong bg-surface-2 text-text-primary hover:border-brand-primary text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+      >
+        Essential Only
+      </button>
+      <button
+        type="button"
+        id="cookie-accept-btn"
+        class="min-h-[44px] px-4 py-2 rounded-full bg-button-fill text-button-text hover:bg-button-hover text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+      >
+        Accept
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (function() {
+    var CONSENT_KEY = 'skyon_cookie_consent';
+
+    function isDntEnabled() {
+      return (
+        navigator.doNotTrack === '1' ||
+        window.doNotTrack === '1' ||
+        navigator.msDoNotTrack === '1'
+      );
+    }
+
+    function applyConsent(choice) {
+      try {
+        localStorage.setItem(CONSENT_KEY, choice);
+      } catch (e) {}
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+        });
+      }
+    }
+
+    function initCookieBanner() {
+      var banner = document.getElementById('cookie-consent-banner');
+      var acceptBtn = document.getElementById('cookie-accept-btn');
+      var declineBtn = document.getElementById('cookie-decline-btn');
+      var manageBtns = document.querySelectorAll('.open-cookie-settings');
+
+      if (!banner) return;
+
+      function showBanner() {
+        banner.classList.remove('hidden');
+      }
+
+      function hideBanner() {
+        banner.classList.add('hidden');
+      }
+
+      if (acceptBtn) {
+        acceptBtn.onclick = function() {
+          applyConsent('granted');
+          hideBanner();
+        };
+      }
+
+      if (declineBtn) {
+        declineBtn.onclick = function() {
+          applyConsent('denied');
+          hideBanner();
+        };
+      }
+
+      manageBtns.forEach(function(btn) {
+        btn.onclick = function() {
+          showBanner();
+        };
+      });
+
+      if (isDntEnabled()) {
+        hideBanner();
+        return;
+      }
+
+      var saved = null;
+      try {
+        saved = localStorage.getItem(CONSENT_KEY);
+      } catch (e) {}
+
+      if (!saved) {
+        // Show after initial load so it never competes with LCP/FCP
+        if (document.readyState === 'complete') {
+          setTimeout(showBanner, 800);
+        } else {
+          window.addEventListener('load', function() {
+            setTimeout(showBanner, 800);
+          }, { once: true });
+        }
+      }
+    }
+
+    initCookieBanner();
+    document.addEventListener('astro:page-load', initCookieBanner);
+  })();
+</script>
